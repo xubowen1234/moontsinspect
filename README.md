@@ -2,7 +2,7 @@
 
 原创 MoonBit **离线 MPEG-2 Transport Stream 结构与媒体时钟检查库**。面向录制/转封装流水线、媒体工具与 SDK 作者。输入保存的 TS 字节，输出节目清单、逐 PID 连续性问题、PCR 相对时钟与 PES 时间戳。
 
-**开发状态：公开源码已发布；四后端验证由 GitHub Actions 执行；`xubowen1234/moontsinspect@0.1.0` 已有公开发布记录。** 新版本的 MoonCakes 发布由参赛者手动执行。
+**开发状态：公开源码已发布；四后端验证由 GitHub Actions 执行；准备发布 `xubowen1234/moontsinspect@0.1.1`，对应 moonc 0.10.14 兼容版本。**
 
 源码仓库： https://github.com/xubowen1234/moontsinspect
 
