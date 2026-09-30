@@ -98,7 +98,7 @@ pub fn Packet::adaptation(self : Packet) -> Result[Adaptation?, Diagnostic] {
           ),
         )
       }
-      let bytes = b.view(start=pos, end=pos + n).to_owned()
+      let bytes = b.exact_view(start=pos, end=pos + n).to_owned()
       if mask == 2 {
         private_data = bytes
       } else {

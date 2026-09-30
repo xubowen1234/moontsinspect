@@ -6,9 +6,13 @@ test "all chunk boundaries preserve packets and offsets" {
   for split = 0; split <= bytes.length(); split = split + 1 {
     let reader = PacketReader::new()
     let results = []
-    reader.feed(bytes.view(end=split).to_owned(), fn(r) { results.push(r) })
+    reader.feed(bytes.exact_view(end=split).to_owned(), fn(r) {
+      results.push(r)
+    })
     assert_true(reader.buffered() < 188)
-    reader.feed(bytes.view(start=split).to_owned(), fn(r) { results.push(r) })
+    reader.feed(bytes.exact_view(start=split).to_owned(), fn(r) {
+      results.push(r)
+    })
     assert_eq(results.length(), 2)
     assert_eq(results[0].unwrap().pid, 0)
     assert_eq(results[1].unwrap().offset, 188L)

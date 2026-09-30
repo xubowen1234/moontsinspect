@@ -14,20 +14,22 @@ test "PSI every split including length header and pointer completion" {
   for n = 1; n < section.length(); n = n + 1 {
     let a = SectionAssembler::new(0).unwrap()
     let out = []
-    a.feed(cat(b"\x00", section.view(end=n).to_owned()), true, 4L, fn(r) {
+    a.feed(cat(b"\x00", section.exact_view(end=n).to_owned()), true, 4L, fn(r) {
       out.push(r)
     })
     assert_eq(out.length(), 0)
-    a.feed(section.view(start=n).to_owned(), false, 192L, fn(r) { out.push(r) })
+    a.feed(section.exact_view(start=n).to_owned(), false, 192L, fn(r) {
+      out.push(r)
+    })
     assert_eq(out.length(), 1)
     assert_eq(out[0].unwrap().offset, 5L)
     assert_eq(a.finish(), Ok(()))
     let a = SectionAssembler::new(0).unwrap()
     let out = []
-    a.feed(cat(b"\x00", section.view(end=n).to_owned()), true, 4L, fn(r) {
+    a.feed(cat(b"\x00", section.exact_view(end=n).to_owned()), true, 4L, fn(r) {
       out.push(r)
     })
-    let tail = section.view(start=n).to_owned()
+    let tail = section.exact_view(start=n).to_owned()
     let prefix = Bytes::make(1, tail.length().to_byte())
     a.feed(cat(cat(prefix, tail), section), true, 192L, fn(r) { out.push(r) })
     assert_eq(out.length(), 2)

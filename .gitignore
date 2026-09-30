@@ -5,3 +5,4 @@
 *.exe
 *.obj
 /docs/competition/application*.md
+.toolchain-*/

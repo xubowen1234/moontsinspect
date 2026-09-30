@@ -112,7 +112,7 @@ pub fn parse_pes_header(
     pts,
     dts,
     header_bytes: 9 + length,
-    opaque_optional: bytes.view(start=pos, end=9 + length).to_owned(),
+    opaque_optional: bytes.exact_view(start=pos, end=9 + length).to_owned(),
     offset,
   })
 }

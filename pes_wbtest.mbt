@@ -31,7 +31,7 @@ test "PES timestamps retain 33 bits and permit presentation reordering" {
 test "PES every truncated prefix and marker corruption" {
   let b = cat(b"\x00\x00\x01\xe0\x00\x00\x80\x80\x05", stamp_bytes(90L, 2))
   for n = 0; n < b.length(); n = n + 1 {
-    assert_true(parse_pes_header(b.view(end=n).to_owned()) is Err(_))
+    assert_true(parse_pes_header(b.exact_view(end=n).to_owned()) is Err(_))
   }
   for i in [9, 11, 13] {
     let a = b.to_fixedarray()

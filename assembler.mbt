@@ -118,7 +118,7 @@ pub fn SectionAssembler::feed(
     }
     if !self.buffer.is_empty() {
       let good = self.consume(
-        payload.view(start=1, end=boundary).to_owned(),
+        payload.exact_view(start=1, end=boundary).to_owned(),
         offset + 1L,
         false,
         emit,
@@ -135,7 +135,7 @@ pub fn SectionAssembler::feed(
     }
     ignore(
       self.consume(
-        payload.view(start=boundary).to_owned(),
+        payload.exact_view(start=boundary).to_owned(),
         offset + boundary.to_int64(),
         true,
         emit,

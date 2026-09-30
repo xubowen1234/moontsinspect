@@ -65,7 +65,7 @@ pub fn parse_packet(
     adaptation_control: control,
     raw: input,
     payload: if (control & 1) != 0 {
-      input.view(start~).to_owned()
+      input.exact_view(start~).to_owned()
     } else {
       b""
     },

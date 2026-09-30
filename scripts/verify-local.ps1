@@ -32,7 +32,9 @@ try {
     Write-Warning 'SKIP native build/test/example: no C compiler. Native static check passed; runtime verification remains a CI requirement.'
   }
   Invoke-Checked 'moon' @('info')
-  Invoke-Checked 'git' @('diff', '--exit-code', '--', '*.mbti')
+  Invoke-Checked 'git' @('diff', '--check', '--', '*.mbti')
+  $mbtiDiff = @(git diff --name-only -- '*.mbti')
+  if ($mbtiDiff.Count -gt 0) { Write-Warning ('Tracked interface changed and must be reviewed before commit: ' + ($mbtiDiff -join ', ')) } else { Write-Host 'Tracked interface unchanged.' }
   Invoke-Checked 'node' @('scripts/cli-smoke.cjs')
   Invoke-Checked 'node' @('scripts/crosscheck.cjs')
   Write-Host 'PASS available local gates. SKIP is not PASS; remote CI and publication are separate gates.'

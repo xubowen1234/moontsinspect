@@ -5,9 +5,9 @@ test "recovery rejects false sync and preserves absolute offsets across every sp
   for n = 0; n <= bytes.length(); n = n + 1 {
     let r = RecoveryReader::new(5).unwrap()
     let out = []
-    r.feed(bytes.view(end=n).to_owned(), fn(e) { out.push(e) })
+    r.feed(bytes.exact_view(end=n).to_owned(), fn(e) { out.push(e) })
     assert_true(r.buffered() < 564)
-    r.feed(bytes.view(start=n).to_owned(), fn(e) { out.push(e) })
+    r.feed(bytes.exact_view(start=n).to_owned(), fn(e) { out.push(e) })
     assert_true(out[0] is Err({ code: "sync_lost", offset: 0L, .. }))
     assert_true(out[1] is Err({ code: "sync_recovered", offset: 5L, .. }))
     assert_eq(out[2].unwrap().offset, 5L)

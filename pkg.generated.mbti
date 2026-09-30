@@ -32,6 +32,9 @@ pub struct Adaptation {
   private_data : Bytes
   extension : Bytes
 } derive(Eq, @debug.Debug)
+pub fn Adaptation::equal(Self, Self) -> Bool
+pub fn Adaptation::not_equal(Self, Self) -> Bool
+pub fn Adaptation::to_repr(Self) -> @debug.Repr
 
 pub struct ClockSample {
   segment : Int
@@ -39,6 +42,9 @@ pub struct ClockSample {
   delta_ticks : Int64
   wrapped : Bool
 } derive(Eq, @debug.Debug)
+pub fn ClockSample::equal(Self, Self) -> Bool
+pub fn ClockSample::not_equal(Self, Self) -> Bool
+pub fn ClockSample::to_repr(Self) -> @debug.Repr
 
 pub struct Continuity {
   // private fields
@@ -56,23 +62,35 @@ pub(all) enum ContinuityEvent {
   TransportError
   Gap(expected~ : Int, actual~ : Int)
 } derive(Eq, @debug.Debug)
+pub fn ContinuityEvent::equal(Self, Self) -> Bool
+pub fn ContinuityEvent::not_equal(Self, Self) -> Bool
+pub fn ContinuityEvent::to_repr(Self) -> @debug.Repr
 
 pub struct Descriptor {
   tag : Int
   data : Bytes
 } derive(Eq, @debug.Debug)
+pub fn Descriptor::equal(Self, Self) -> Bool
+pub fn Descriptor::not_equal(Self, Self) -> Bool
+pub fn Descriptor::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Diagnostic {
   code : String
   offset : Int64
   pid : Int?
 } derive(Eq, @debug.Debug)
+pub fn Diagnostic::equal(Self, Self) -> Bool
+pub fn Diagnostic::not_equal(Self, Self) -> Bool
+pub fn Diagnostic::to_repr(Self) -> @debug.Repr
 
 pub struct ElementaryStream {
   stream_type : Int
   pid : Int
   descriptors : Array[Descriptor]
 } derive(Eq, @debug.Debug)
+pub fn ElementaryStream::equal(Self, Self) -> Bool
+pub fn ElementaryStream::not_equal(Self, Self) -> Bool
+pub fn ElementaryStream::to_repr(Self) -> @debug.Repr
 
 pub(all) enum InspectEvent {
   Issue(Diagnostic)
@@ -81,6 +99,9 @@ pub(all) enum InspectEvent {
   MediaClock(pid~ : Int, offset~ : Int64, ClockSample)
   PesTimestamp(pid~ : Int, PesHeader)
 } derive(Eq, @debug.Debug)
+pub fn InspectEvent::equal(Self, Self) -> Bool
+pub fn InspectEvent::not_equal(Self, Self) -> Bool
+pub fn InspectEvent::to_repr(Self) -> @debug.Repr
 
 pub struct Inspector {
   // private fields
@@ -105,6 +126,9 @@ pub struct LongSection {
   offset : Int64
   // private fields
 } derive(Eq, @debug.Debug)
+pub fn LongSection::equal(Self, Self) -> Bool
+pub fn LongSection::not_equal(Self, Self) -> Bool
+pub fn LongSection::to_repr(Self) -> @debug.Repr
 
 pub struct Packet {
   offset : Int64
@@ -118,6 +142,9 @@ pub struct Packet {
   raw : Bytes
 } derive(Eq, @debug.Debug)
 pub fn Packet::adaptation(Self) -> Result[Adaptation?, Diagnostic]
+pub fn Packet::equal(Self, Self) -> Bool
+pub fn Packet::not_equal(Self, Self) -> Bool
+pub fn Packet::to_repr(Self) -> @debug.Repr
 
 pub struct PacketReader {
   // private fields
@@ -132,6 +159,9 @@ pub struct Pat {
   programs : Array[ProgramRef]
   network_pid : Int?
 } derive(Eq, @debug.Debug)
+pub fn Pat::equal(Self, Self) -> Bool
+pub fn Pat::not_equal(Self, Self) -> Bool
+pub fn Pat::to_repr(Self) -> @debug.Repr
 
 pub struct PcrClock {
   // private fields
@@ -158,6 +188,9 @@ pub struct PesHeader {
   opaque_optional : Bytes
   offset : Int64
 } derive(Eq, @debug.Debug)
+pub fn PesHeader::equal(Self, Self) -> Bool
+pub fn PesHeader::not_equal(Self, Self) -> Bool
+pub fn PesHeader::to_repr(Self) -> @debug.Repr
 
 pub struct Pmt {
   section : LongSection
@@ -165,11 +198,17 @@ pub struct Pmt {
   descriptors : Array[Descriptor]
   streams : Array[ElementaryStream]
 } derive(Eq, @debug.Debug)
+pub fn Pmt::equal(Self, Self) -> Bool
+pub fn Pmt::not_equal(Self, Self) -> Bool
+pub fn Pmt::to_repr(Self) -> @debug.Repr
 
 pub struct ProgramRef {
   number : Int
   pmt_pid : Int
 } derive(Eq, @debug.Debug)
+pub fn ProgramRef::equal(Self, Self) -> Bool
+pub fn ProgramRef::not_equal(Self, Self) -> Bool
+pub fn ProgramRef::to_repr(Self) -> @debug.Repr
 
 pub struct RecoveryReader {
   // private fields

@@ -62,7 +62,7 @@ pub fn parse_section(
     current: (bytes[5].to_int() & 1) != 0,
     number: bytes[6].to_int(),
     last_number: bytes[7].to_int(),
-    body: bytes.view(start=8, end=bytes.length() - 4).to_owned(),
+    body: bytes.exact_view(start=8, end=bytes.length() - 4).to_owned(),
     bytes,
     offset,
     locations: [],

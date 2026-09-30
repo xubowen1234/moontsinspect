@@ -88,7 +88,7 @@ fn descriptors(
     }
     result.push({
       tag: bytes[pos].to_int(),
-      data: bytes.view(start=pos + 2, end~).to_owned(),
+      data: bytes.exact_view(start=pos + 2, end~).to_owned(),
     })
     pos = end
   }
@@ -119,7 +119,7 @@ pub fn parse_pmt(section : LongSection) -> Result[Pmt, Diagnostic] {
     return Err(bad)
   }
   let program_descriptors = match
-    descriptors(b.view(start=4, end=info_end).to_owned(), fn(index) {
+    descriptors(b.exact_view(start=4, end=info_end).to_owned(), fn(index) {
       section.at(12 + index)
     }) {
     Ok(x) => x
@@ -150,7 +150,7 @@ pub fn parse_pmt(section : LongSection) -> Result[Pmt, Diagnostic] {
       }
     }
     let desc = match
-      descriptors(b.view(start=pos + 5, end~).to_owned(), fn(index) {
+      descriptors(b.exact_view(start=pos + 5, end~).to_owned(), fn(index) {
         section.at(13 + pos + index)
       }) {
       Ok(x) => x

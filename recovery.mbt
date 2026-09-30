@@ -77,7 +77,7 @@ pub fn RecoveryReader::feed(
       for start in [0, 188, 376] {
         match
           parse_packet(
-            candidate.view(start~, end=start + 188).to_owned(),
+            candidate.exact_view(start~, end=start + 188).to_owned(),
             offset=self.offset + start.to_int64(),
           ) {
           Ok(p) => packets.push(p)

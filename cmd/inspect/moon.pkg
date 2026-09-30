@@ -1,7 +1,6 @@
 import {
   "xubowen1234/moontsinspect" @ts,
   "moonbitlang/core/env",
-  "moonbitlang/core/json",
 }
 
 supported_targets = "js"

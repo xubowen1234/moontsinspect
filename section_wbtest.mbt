@@ -30,7 +30,7 @@ test "MPEG CRC known check vector and independently muxed PAT" {
 test "section length reserved bits numbering and every truncation" {
   let bytes = with_crc(b"\x00\xb0\x0d\x00\x01\xc1\x00\x00\x00\x07\xf0\x00")
   for n = 0; n < bytes.length(); n = n + 1 {
-    assert_true(parse_section(bytes.view(end=n).to_owned()) is Err(_))
+    assert_true(parse_section(bytes.exact_view(end=n).to_owned()) is Err(_))
   }
   assert_true(
     parse_section(with_crc(b"\x00\x90\x09\x00\x01\xc1\x00\x00"))

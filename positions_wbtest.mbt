@@ -15,10 +15,12 @@ test "fragmented PMT descriptor error uses actual descriptor location" {
   let s = long_section(2, 7, 0, 0, 0, b"\xe1\x00\xf0\x02\xff\xff")
   let a = SectionAssembler::new(4096).unwrap()
   let sections = []
-  a.feed(cat(b"\x00", s.bytes.view(end=12).to_owned()), true, 175L, fn(e) {
+  a.feed(cat(b"\x00", s.bytes.exact_view(end=12).to_owned()), true, 175L, fn(
+    e,
+  ) {
     sections.push(e)
   })
-  a.feed(s.bytes.view(start=12).to_owned(), false, 200L, fn(e) {
+  a.feed(s.bytes.exact_view(start=12).to_owned(), false, 200L, fn(e) {
     sections.push(e)
   })
   let result = parse_pmt(sections[0].unwrap())
@@ -30,9 +32,11 @@ test "fragmented section header validation maps its actual numbering byte" {
   let a = SectionAssembler::new(0).unwrap()
   let sections = []
   let b = with_crc(b"\x00\xb0\x09\x00\x01\xc1\x02\x00")
-  a.feed(cat(b"\x00", b.view(end=5).to_owned()), true, 180L, fn(e) {
+  a.feed(cat(b"\x00", b.exact_view(end=5).to_owned()), true, 180L, fn(e) {
     sections.push(e)
   })
-  a.feed(b.view(start=5).to_owned(), false, 204L, fn(e) { sections.push(e) })
+  a.feed(b.exact_view(start=5).to_owned(), false, 204L, fn(e) {
+    sections.push(e)
+  })
   assert_true(sections[0] is Err({ code: "section_number", offset: 205L, .. }))
 }
